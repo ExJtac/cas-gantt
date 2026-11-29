@@ -46,3 +46,12 @@ Published November 27, 2026 UTC. Public promotion and app URLs are unchanged. Ru
 - API was active with zero automatic restarts. CAS and Bidlark homepages returned HTTP 200. No other application was restarted. The main Caddyfile remained SHA-256 `1edfa98d0278d68bfeb6f60dd2e0397b29d30d08aada9b304a62913accbc7f65`; only the dedicated Gantt include changed (SHA-256 `63650de990f59e1d845e7c65bab2786661a43c343aba4451f46314b06446c518`). Existing CAS catalog and sitemap were preserved.
 
 For rollback, preserve the current database, attachments and encryption key first. The prior code/static release and scoped include remain available, but v0.2 cannot safely edit all v0.3 data: review schema/data compatibility before changing the API symlink. Prefer a forward fix or temporary maintenance over permitting old code to rewrite newer projects. Never restore the historic whole Caddyfile over unrelated current host changes. Do not overwrite production data with a backup without an explicit recovery decision. On-host backups still do not protect against loss of the host.
+
+
+## November 28, 2026 — schedule clarity update
+
+Frontend source `2c1b1bca9d2b7f6eabbed997ef5c2a44810b1f84` passed [GitHub CI](https://github.com/ExJtac/cas-gantt/actions/runs/46231911951) and the 94-test local suite. Static release `/var/www/cas-gantt/releases/cas-gantt-20261128-clarity` is live at the same CAS URLs. Focus filters, waiting reasons, fit-project/Today navigation and downstream-impact review were verified in the live browser. The public JavaScript and CSS match the tested build hashes. The pending test edit was canceled on the public demo.
+
+This is a frontend-only update within v0.3. The API remains v0.3.0 at its existing code path; no backend restart, account/data changes or database migration were required by this deployment. CAS and Bidlark homepages and CAS Gantt API health passed read-only checks.
+
+Only the dedicated Gantt Caddy include changed. The main Caddyfile remained SHA-256 `edc7c258361822648c24076ffc2e541cfbf6dcccefbda832f4be6c1ad95ba5cb`; the new include hash is `8864dfcbfc5b1de1d6274de870ba862ada1294af6c07c15f9291d0946d2a12fd`. Caddy validated before reload. The prior static release is retained. To roll back this frontend update, change only the Gantt include's release marker/root from `cas-gantt-20261128-clarity` to `cas-gantt-20261127-v030`, validate, and reload Caddy; do not alter API code or data. Deployment archives/scripts were held in temporary storage and removed afterward.
