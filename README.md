@@ -11,7 +11,7 @@ The CAS website is a demonstration host. Use synthetic/demo information and keep
 
 ## Installation contents in this checkout
 
-Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 94 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
+Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 106 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
 
 **First time using a Gantt chart?** Open **Quick guide** in the app. Start a project, click a task, enter its start and duration, then choose **Review changes → Apply changes**. Advanced options stay collapsed until you need them. Use the focus buttons to find held work, unfinished tasks past their forecast finish, critical tasks, or work needing a date. **Fit project** shows the full dated plan. The review shows affected tasks, finish-date changes and new holds before you save.
 
@@ -77,6 +77,25 @@ Health should identify `cas-gantt`; `docker compose ps` should show healthy data
 7. Use Reports for schedule, baseline, lookahead, milestone and critical-path exports. Import known-column CSV/XLSX through mapping and validation before applying.
 
 Browser projects stay local until you explicitly export their JSON, switch to a server workspace and import it. Files/comments belong to server projects and are not embedded in project JSON exports. Mock billing is labeled as a simulator and never collects payment details or charges money.
+
+## Bring in a spreadsheet schedule
+
+Choose **Import JSON / CSV / XLSX** for a file, or **Paste table** for CSV text or cells copied from Excel/Sheets. For copied cells, select **Tabs (spreadsheet cells)**. The first row must contain column names. Common names such as Task ID, Task Name, Start Date, Duration and Predecessors map automatically; check the mapping before continuing.
+
+```csv
+Task ID,Task Name,Start Date,Duration,Predecessors
+A,Prepare,2026-11-23,2,
+B,Install,,3,A FS+1d
+C,Inspect,,1,B FS
+```
+
+Predecessors use task IDs, never implicit spreadsheet row numbers. They may refer to a later row or an existing task. Use `A FS` (finish-to-start), `A SS`, `A FF` or `A SF`. Add signed lag with `d` (workdays), `h` (working hours) or `m` (working minutes), such as `A FS+2d; B SS-4h`. Numeric IDs also allow `12FS+2d`. Separate links with semicolons; commas work when the CSV cell is quoted. Existing JSON dependency arrays remain supported and are used by exports for a lossless representation. Exact matching IDs take precedence over link notation.
+
+Dates use `YYYY-MM-DD`. Duration is in workdays; forecast finish is calculated from duration, links, calendars and holds. Finish columns are deliberately not mapped automatically. Configure holidays and shifts before checking the preview. Held tasks and unreleased sections remain undated. The preview shows each imported task's source row, action and calculated dates. Fix reported errors before choosing **Review import changes**, then **Apply changes** to save. Graph errors such as dependency cycles may refer to the schedule as a whole.
+
+Matching IDs update tasks; new IDs add tasks. Unmapped fields on existing tasks stay unchanged. Mapped blank dates or predecessors clear those values; blank numeric values preserve existing values. An explicit duration in days replaces an old minute override unless you also supply durationMinutes. Repeated IDs within the import can be rejected, keep the first row, or keep the last whole row. Missing IDs are generated; include stable IDs for later updates and links. New tasks require a name; updates can contain only ID and the fields to change.
+
+CSV/XLSX are task exchanges, not whole-project backups: keep compatible calendars and sections in the destination. Use JSON for the project model, and the database/attachment backup procedure below for a complete server backup.
 
 ## Stop, restart and update
 
