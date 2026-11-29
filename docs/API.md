@@ -32,7 +32,7 @@ Approval is part of the candidate project and subject to role/attribution checks
 
 ## Reports, collaboration and identity
 
-`POST /projects/:id/imports`: `{filename,data:base64,mapping?,duplicates?}` with If-Match. Returns header/sample discovery or a validated candidate with errors/addition/update counts. CSV/XLSX only; maximum 5 MB input, 5,000 rows, 200 columns, bounded uncompressed XLSX size. Import preview never saves; apply explicitly.
+`POST /projects/:id/imports`: `{filename,data:base64,mapping?,duplicates?}` with If-Match. Returns header/sample discovery or a validated candidate with errors/addition/update counts, `rows` (source row, ID, add/update action) and `scheduled` calculated tasks when valid. Mapping values use canonical task fields; dependency cells accept JSON arrays or readable notation such as `A FS+2d; B SS-4h`. IDs may reference later rows; they are not implicit row numbers. Source-row errors block application; graph errors may use row 0. CSV/XLSX only; maximum 5 MB input, 5,000 rows, 200 columns, bounded uncompressed XLSX size. Import preview never saves; apply explicitly.
 
 `POST /projects/:id/exports`: `{format:csv|xlsx|pdf|json,report:schedule|baseline|lookahead2|lookahead3|lookahead6|milestones|critical,from?:YYYY-MM-DD}` returns jobId/version. `GET /jobs/:id` returns state/result or a download route. `GET /jobs/:id/download` streams completed export bytes. Jobs are tenant- and actor-scoped, capped at ten pending jobs per workspace, limited to 30 seconds each and retained for 24 hours after completion/failure. Role downgrade prevents accessing old private draft job results. Viewers export published snapshots only.
 
