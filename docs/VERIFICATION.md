@@ -80,3 +80,13 @@ Reproduced on the prior build with two distinct accounts in an isolated PostgreS
 Browser acceptance on the production build: reproduced a rejected Apply; closed with Keep draft and close, exported recovery JSON, reopened the retained review, closed through the header and confirmed recovery remained accessible. The downloaded JSON contained the unsaved imported task, its source version and original baseline. Reload showed the other editor's saved tasks, with no imported task or extra revision on the server. A separate stale-before-preview attempt also retained its draft with Apply disabled. The synthetic download was moved to task temporary storage and removed during cleanup; the owned database schema was removed.
 
 Recovery retention lasts in the current tab's memory. Export before reload, closing the tab or switching workspaces. This pass does not implement persistent crash recovery or automatic merging; existing optimistic concurrency protection is unchanged.
+
+## November 29, 2026 — calendar boundaries
+
+Reproduced two engine failures before the fix: a Saturday Start no earlier than constraint produced a Saturday automatic start despite a Monday–Friday calendar; a 16:00–24:00 Monday task finished Monday while its summary/project finished Tuesday and its Monday deadline falsely warned. Four of six new regression tests failed on the previous engine; the working manual/hard/milestone controls passed.
+
+115 tests passed, zero failures/skips; TypeScript and production build passed with the existing Vite chunk-size advisory. Tests cover task calendars, weekends, holidays, blackouts, exception shifts, held/unreleased work, manual/hard controls, nested WBS rollups, a true midnight milestone, deadline overruns, new baseline dates and immutable old captures, and actual CSV/XLSX date fields. A 1,000-task night-shift campus rollout finishes on December 8 rather than an erroneous December 9; synchronous, materialized and worker calculations agree. A real PostgreSQL API test verifies normalized create/preview/apply, viewport dates and baseline preservation.
+
+Browser acceptance used a synthetic local-storage fixture on a dedicated preview origin (restored afterward): task and summary both showed November 23; a Saturday earliest-start task showed Monday November 30; changing the night task from one to two days previewed November 24 for task and summary with the genuine deadline warning. Apply/reload preserved those dates. Existing production data was not used for the browser fixture.
+
+The change corrects forecast calculations; it does not rewrite saved baseline snapshots, introduce resource leveling or establish exhaustive calendar/provider acceptance.

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4317",
     "build": "tsc --noEmit && vite build",
-    "test": "tsx --test tests/*.test.ts src/components/*.test.ts packages/reporting/*.test.ts",
+    "test": "tsx --test tests/*.test.ts src/components/*.test.ts packages/reporting/*.test.ts packages/scheduling-engine/*.test.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4317",
     "dev:server": "tsx watch server/index.ts",
     "start:server": "tsx server/index.ts",
