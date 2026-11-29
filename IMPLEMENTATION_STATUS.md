@@ -6,7 +6,7 @@ The local checkout now implements the document's standalone planning scope: WBS,
 
 The README contains full installation, configuration, backups, recovery, update/troubleshooting instructions and complete GPT/Codex, Grok and Claude prompts. Default login is username/password, default file storage is local, and demo billing cannot charge money. No model API key is required.
 
-Local verification: 115 passing tests with real PostgreSQL, successful production build, zero known dependency audit findings, Docker installation and health, 1,000-task browser render/filter/edit/reload, queued browser PDF download, visually inspected PDF, and separate database+attachment restore. See docs/VERIFICATION.md and docs/FEATURE_MATRIX.md for evidence and coverage limits.
+Local verification: 120 passing tests with real PostgreSQL, successful production build, zero known dependency audit findings, Docker installation and health, 1,000-task browser render/filter/edit/reload, queued browser PDF download, visually inspected PDF, and separate database+attachment restore. See docs/VERIFICATION.md and docs/FEATURE_MATRIX.md for evidence and coverage limits.
 
 Release state: v0.3 is pushed to GitHub and live at cas-tx.com/Ghannt. GitHub CI, live full-stack smoke checks, browser login/PDF download and isolated live backup restoration passed. See docs/DEPLOYMENT.md for the exact runtime source and rollback guidance. OIDC/S3 are optional configured adapters, not connected live providers. Broader device/accessibility review and production operations remain acceptance gates. Bidlark integration and live payments are deferred.
 
@@ -17,3 +17,5 @@ November 29 spreadsheet pass: readable FS/SS/FF/SF links with working-time lag, 
 November 29 collaboration pass: rejected stale previews and saves retain their draft after the review closes. Recovery export and reopening use that exact candidate; review compares against its original project snapshot. Two-editor API checks preserve tasks, immutable baselines and history. Browser acceptance verified the recovery JSON and latest server work after reload. Export is required before leaving the tab; no automatic merge is claimed.
 
 November 29 calendar pass: automatic earliest-start constraints snap to an available task-calendar shift. Midnight working finishes use consistent task, summary, project, deadline and export dates; midnight milestones retain their actual event date. Real API preview/apply/baseline and 1,000-task worker checks passed. Existing baselines remain immutable.
+
+November 29 task-link usability pass: searchable predecessors show task number, section and crew; connection choices and gap/overlap explain their effects in plain language. Opening the picker leaves the draft unchanged. Circular/self/duplicate/group/archived choices explain their unavailability; held work remains held. A 1,000-task browser flow, keyboard selection/Escape, save/reload and 390px layout passed.

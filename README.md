@@ -11,7 +11,7 @@ The CAS website is a demonstration host. Use synthetic/demo information and keep
 
 ## Installation contents in this checkout
 
-Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 115 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
+Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 120 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
 
 **First time using a Gantt chart?** Open **Quick guide** in the app. Start a project, click a task, enter its start and duration, then choose **Review changes → Apply changes**. Advanced options stay collapsed until you need them. Use the focus buttons to find held work, unfinished tasks past their forecast finish, critical tasks, or work needing a date. **Fit project** shows the full dated plan. The review shows affected tasks, finish-date changes and new holds before you save.
 
@@ -79,6 +79,14 @@ Health should identify `cas-gantt`; `docker compose ps` should show healthy data
 Browser projects stay local until you explicitly export their JSON, switch to a server workspace and import it. Files/comments belong to server projects and are not embedded in project JSON exports. Mock billing is labeled as a simulator and never collects payment details or charges money.
 
 For automatic tasks, **Start no earlier than** uses the next available shift in the task's calendar, including holidays, exceptions and blackouts. Manual dates and hard constraints retain their explicit behavior; review any warnings. A working shift ending at 24:00 finishes on that working date in task rows, summaries, deadlines and reports. A zero-duration milestone at 00:00 belongs to its actual date. Existing baseline snapshots remain unchanged when forecasts are recalculated.
+
+## Connect tasks without memorizing dependency codes
+
+In a task, choose **Add predecessor**, then **Find a task**. Search by name, section, crew, task ID or task number; each result shows its section and crew so similarly named tasks are easier to distinguish. Opening or closing the picker does not add a connection. Select the task that must happen first.
+
+The usual connection is **Start after it finishes (FS)**. The other choices explain start/start, finish/finish and start/finish relationships in words. Set **Gap or overlap** to zero for no extra delay, a positive number to wait, or a negative number for overlap; choose workdays, working hours or working minutes. A sentence explains the resulting rule. **Change task** keeps the connection's timing settings.
+
+Circular connections, self-links, duplicate links, task groups and archived tasks explain why they cannot be selected. Held or unreleased tasks can be linked, but this does not clear their holds or release their work. Choose **Review changes**, inspect the resulting dates, then **Apply changes** to save. Keyboard users can Tab to a result and press Enter; Escape closes the picker while keeping the task editor open.
 
 ## Bring in a spreadsheet schedule
 

@@ -90,3 +90,11 @@ Reproduced two engine failures before the fix: a Saturday Start no earlier than 
 Browser acceptance used a synthetic local-storage fixture on a dedicated preview origin (restored afterward): task and summary both showed November 23; a Saturday earliest-start task showed Monday November 30; changing the night task from one to two days previewed November 24 for task and summary with the genuine deadline warning. Apply/reload preserved those dates. Existing production data was not used for the browser fixture.
 
 The change corrects forecast calculations; it does not rewrite saved baseline snapshots, introduce resource leveling or establish exhaustive calendar/provider acceptance.
+
+## November 29, 2026 — easier task connections
+
+120 tests passed with real PostgreSQL, zero failures/skips; TypeScript and production build passed with the existing Vite chunk-size advisory. Five added tests cover invalid link reasons, transitive cycles, replacement, repeated-name search, hold/release preservation, all four relationship explanations, fractional units and a 1,000-task dependency chain. Existing engine/API tests remain authoritative for dependency/date semantics.
+
+An isolated browser fixture contained 1,000 tasks in 100 ten-phase sequences, November 26–27 holidays and four crews. Opening and closing Add predecessor kept zero connections. Searching found task 1000; Enter in the search did not submit the task form, and Enter on its result selected it. FS with zero gap forecast December 9; adding two working hours moved the one-day task's finish to December 10. Review showed exactly one added task. Apply and reload preserved all 1,000 original tasks plus the new task and its dates/timing settings.
+
+The first task could not select its tenth downstream task: the disabled result explained the circular link. Escape closed only the picker. At 390×844, the existing connection and search results were readable and the drawer had no horizontal overflow (375px client/scroll width). No browser console errors were observed. Test storage and viewport were restored after acceptance. These are focused browser checks, not an exhaustive assistive-technology audit.
