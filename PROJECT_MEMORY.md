@@ -29,3 +29,5 @@ November 29 collaboration pass: server row locking/version checks already reject
 Rejected-draft recovery is live: frontend source bd04ad84cf38de555e38e698931d18600b0065e4, static release cas-gantt-20261129-recovery. API remains cas-gantt-20261129-import. CI passed; live build hashes match; no production data edits or API restart.
 
 November 29 calendar pass fixes reproduced Saturday earliest-start and midnight rollup/deadline errors. Leaf finish projection owns working-date semantics; summaries/project finish reuse projected dates. Start-no-earlier bounds snap in the task calendar; manual/hard constraints retain existing behavior. New adjacent engine regressions plus API tests bring the suite to 115. This shared engine change requires both frontend and API deployment, with no schema/dependency change.
+
+Calendar-boundary release is live: static/API `cas-gantt-20261129-calendar`, runtime source 4e7b1012a101c67dffad1f4b1c13a64c62802f75. Live preview passed without changing the saved project; public build hashes match. 115 tests and PostgreSQL 16 CI passed. Latest paired backup and rollback are in docs/DEPLOYMENT.md.
