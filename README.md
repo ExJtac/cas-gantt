@@ -11,7 +11,7 @@ The CAS website is a demonstration host. Use synthetic/demo information and keep
 
 ## Installation contents in this checkout
 
-Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 106 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
+Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 108 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
 
 **First time using a Gantt chart?** Open **Quick guide** in the app. Start a project, click a task, enter its start and duration, then choose **Review changes → Apply changes**. Advanced options stay collapsed until you need them. Use the focus buttons to find held work, unfinished tasks past their forecast finish, critical tasks, or work needing a date. **Fit project** shows the full dated plan. The review shows affected tasks, finish-date changes and new holds before you save.
 
@@ -179,7 +179,7 @@ Optional API variables need to be added to the API service's `environment` or a 
 - **Origin rejected / login not sticking:** open the exact configured public origin with `/Ghannt/app/`. The session cookie is scoped to `/Ghannt/`. Do not mix `localhost`, IP addresses, HTTP and HTTPS.
 - **API cannot reach PostgreSQL:** inspect `docker compose ps` and API/database logs. Keep database credentials consistent with the initialized volume; changing the environment password alone does not change an existing PostgreSQL password.
 - **Server features unavailable on a static preview:** the private ChatGPT Sites preview is browser-only. Use the CAS hosted demo or the full local stack for accounts/files/team features.
-- **Conflict shown after editing:** another revision was saved. Export your pending draft, reload current data and review/reapply intentionally. The app does not silently overwrite it.
+- **Conflict shown after editing:** another revision was saved. Apply is disabled. **Keep draft and close** (or the close button/Escape) retains the rejected proposal in this tab. Use **Review retained draft** to reopen it or **Export recovery draft** to download its JSON, including your unsaved edits. Export before reloading, closing the tab or changing workspaces; retention is in memory. Reload current data and use the export to reapply your intended edits. A whole-project JSON import replaces task data, so review all additions/removals before applying; it is not an automatic merge.
 - **A task stays undated:** check section/ancestor release, approval holds, predecessor readiness and required material quantities. An estimated delivery date does not approve work.
 - **Forgotten password:** use an offline recovery code generated earlier. The demo does not send recovery emails. Server operators should follow the recovery runbook rather than sharing a default password.
 - **Migration checksum mismatch:** do not edit applied SQL files. Restore the original migration file and add a new numbered migration for schema changes.

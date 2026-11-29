@@ -37,3 +37,7 @@ Review section/ancestor releases, typed approval holds, material totals, selecte
 ## Demo billing
 
 The simulator changes organization entitlements only when GANTT_MOCK_BILLING=enabled. It never creates charges. Test active/past-due/canceled transitions and verify that plan features do not override role authorization. No production payment launch is part of the CAS demo. A real billing adapter needs provider setup, authenticated events, duplicate-event handling and separately accepted commercial terms before activation.
+
+## Recover a rejected shared-schedule draft
+
+A version conflict means another revision won; the rejected proposal is not saved on the server. In the review, choose Export draft, or close it and use Export recovery draft in the conflict banner. Review retained draft reopens the same proposal and its original comparison. Closing the review preserves it in this tab; reloading or changing workspaces does not. Verify the JSON download before leaving. Reload the latest project and reapply intended edits using the export as a reference. A whole-project JSON import can remove newer tasks, so review every addition/removal before applying. Never reset the database or discard newer history to resolve an editing conflict.
