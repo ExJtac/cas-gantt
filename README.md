@@ -11,9 +11,9 @@ The CAS website is a demonstration host. Use synthetic/demo information and keep
 
 ## Installation contents in this checkout
 
-Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 87 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
+Version 0.3 includes the standalone implementation and installation tooling described here. The release passed 94 automated tests, GitHub CI, browser checks and live server acceptance. See [verification](docs/VERIFICATION.md) and the [deployment record](docs/DEPLOYMENT.md) for evidence and limits.
 
-**First time using a Gantt chart?** Open **Quick guide** in the app. Start a project, click a task, enter its start and duration, then choose **Review changes → Apply changes**. Advanced options stay collapsed until you need them.
+**First time using a Gantt chart?** Open **Quick guide** in the app. Start a project, click a task, enter its start and duration, then choose **Review changes → Apply changes**. Advanced options stay collapsed until you need them. Use the focus buttons to find held work, unfinished tasks past their forecast finish, critical tasks, or work needing a date. **Fit project** shows the full dated plan. The review shows affected tasks, finish-date changes and new holds before you save.
 
 Jump to [browser-only setup](#quick-start-browser-only), [full Docker setup](#full-local-demo-copy-these-commands), [backup instructions](#back-up-the-database-and-files), or the [GPT / Grok / Claude prompts](#install-cas-gantt-with-gpt-grok-or-claude).
 

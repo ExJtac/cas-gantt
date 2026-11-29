@@ -6,6 +6,8 @@ The local checkout now implements the document's standalone planning scope: WBS,
 
 The README contains full installation, configuration, backups, recovery, update/troubleshooting instructions and complete GPT/Codex, Grok and Claude prompts. Default login is username/password, default file storage is local, and demo billing cannot charge money. No model API key is required.
 
-Local verification: 87 passing tests with real PostgreSQL, successful production build, zero known dependency audit findings, Docker installation and health, 1,000-task browser render/filter/edit/reload, queued browser PDF download, visually inspected PDF, and separate database+attachment restore. See docs/VERIFICATION.md and docs/FEATURE_MATRIX.md for evidence and coverage limits.
+Local verification: 94 passing tests with real PostgreSQL, successful production build, zero known dependency audit findings, Docker installation and health, 1,000-task browser render/filter/edit/reload, queued browser PDF download, visually inspected PDF, and separate database+attachment restore. See docs/VERIFICATION.md and docs/FEATURE_MATRIX.md for evidence and coverage limits.
 
 Release state: v0.3 is pushed to GitHub and live at cas-tx.com/Ghannt. GitHub CI, live full-stack smoke checks, browser login/PDF download and isolated live backup restoration passed. See docs/DEPLOYMENT.md for the exact runtime source and rollback guidance. OIDC/S3 are optional configured adapters, not connected live providers. Broader device/accessibility review and production operations remain acceptance gates. Bidlark integration and live payments are deferred.
+
+November 28 usability pass: focused task views, visible waiting reasons, fit-project and out-of-range Today navigation, safe filtered selections, empty-state recovery and concise downstream-impact review. Seven view-model regressions and representative desktop/mobile/1,000-task browser checks passed; see docs/VERIFICATION.md.

@@ -1,5 +1,13 @@
 # Verification
 
+## Schedule clarity update — November 28, 2026
+
+- 94 automated tests passed, zero failed/skipped, against the dedicated PostgreSQL test database. TypeScript and the production build passed. Seven adjacent view-model tests cover held/undated/overdue/critical distinctions, safe selection filtering, Today outside the schedule range, readable zoom labels, order-independent change reviews, cascading delays/holds and new-project review isolation.
+- Browser acceptance: focus counts and empty-state recovery; hidden selections removed after filtering; hold reasons visible in the mobile grid; a two-workday duration extension correctly showed only two affected tasks, with finishes moving by two and four calendar days. Applying and reloading preserved the updated dates. Fit project and Today beyond the dated work both worked.
+- A synthetic 1,000-task fixture mounted 24 rows. After scrolling to 42,000px, filtering to task 1000 reset scroll to zero and displayed the matching row. The local file-chooser automation did not complete, so this navigation fixture was seeded temporarily through the browser developer interface and the prior local demo restored afterward; this is not new end-to-end file-import evidence.
+- Mobile review at 390px had a 388px document width, with no document overflow. Focus controls, empty states and waiting reasons were visually reviewed. No browser console errors were observed. These are representative usability checks, not a comparative claim to be the best product or a certified accessibility audit.
+- Builds, logs, fixtures and packaging for this task live only in an external temporary directory and are removed at completion under the project file-discipline policy. This section retains the durable verification summary.
+
 ## v0.3 hosted acceptance — November 27, 2026 UTC
 
 The CAS promotion page, frontend and API now serve v0.3. The [release CI](https://github.com/ExJtac/cas-gantt/actions/runs/45957090494) passed all checks on PostgreSQL 16. The full HTTP smoke workflow below was repeated on HTTPS with only a synthetic account/project; all checks passed. The public browser also completed username/password sign-in and downloaded a queued PDF. At a 390px viewport the document width was 388px (no document overflow); navigation and Quick guide were accessible. Desktop toolbar spacing and task dates were visually reviewed. A fresh live database+file backup restored successfully with matching attachment bytes. See [deployment details](DEPLOYMENT.md) for source, release directories and rollback limits.

@@ -7,7 +7,7 @@ v0.3 implements the standalone feature areas below. Evidence distinguishes autom
 | Area | Implemented scope | Verification |
 | --- | --- | --- |
 | Core | CRUD/archive, nested WBS/rollups (50-level guard), tags/custom fields, duplicate sections/tasks, traced quantity splits | Advanced scheduling tests; keyboard inspector and template browser checks |
-| Grid | Show/pin/reorder/resize columns, sorting/filtering/grouping, saved views, arrows/Enter, selection, bulk changes, CSV clipboard | Browser filtering/keyboard edit; mapped import tests; schema/build checks |
+| Grid | Show/pin/reorder/resize columns, sorting/filtering/grouping, hold/overdue/critical/undated focus, safe filtered selections, fit-project/Today navigation, saved views, arrows/Enter, selection, bulk changes, CSV clipboard | Browser 1,000-row deep-scroll filtering and mobile hold reasons; adjacent view-model tests; mapped import tests; schema/build checks |
 | Timeline | Day/week/month/quarter/year scales, project-calendar shading/today, arrows, milestone/summary/progress/actual/baseline/critical bars, virtual rows/time, drag/resize and keyboard alternatives | Browser 1,000-task render/filter; scheduling tests; responsive review |
 | Inspector | Dates, work mode/calendar, constraints, assignments/materials/holds, production/time, descriptions/tags/fields, predecessor/successor, comments/files | Domain tests; browser edit/preview/apply/reload; collaboration API tests |
 | Templates | Five built-ins, wizard, organization templates | Five-template unit test; browser five-section wizard; tenant-scoped template API test |
